@@ -21,16 +21,13 @@ These are pre-installed on most Ubuntu/Fedora/Arch desktops.
 
 ## Installation
 
-Copy the hooks into your Claude Code user settings:
-
 ```bash
-# Back up existing settings
-cp ~/.claude/settings.json ~/.claude/settings.json.bak
-
-# Merge hooks into your settings (requires jq)
-jq -s '.[0] * .[1]' ~/.claude/settings.json hooks.json > /tmp/merged.json \
-  && mv /tmp/merged.json ~/.claude/settings.json
+git clone https://github.com/friday-james/claude-ding.git
+cd claude-ding
+./install.sh
 ```
+
+The install script checks dependencies, backs up your existing settings, and merges the hooks into `~/.claude/settings.json`.
 
 Or manually copy the `"hooks"` block from `hooks.json` into `~/.claude/settings.json`.
 
